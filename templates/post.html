@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post.title }} - Alqudimi Technology{% endblock %}
+
+{% block meta_description %}{{ post.excerpt or post.title }}{% endblock %}
+{% block og_title %}{{ post.title }} - Alqudimi Technology{% endblock %}
+{% block og_description %}{{ post.excerpt or post.title }}{% endblock %}
+
+{% block content %}
+<article class="post-detail">
+    <header class="post-header">
+        <div class="container">
+            <div class="post-header-content fade-in">
+                {% if post.category %}
+                <span class="post-category">{{ post.category }}</span>
+                {% endif %}
+                <h1 class="post-detail-title">{{ post.title }}</h1>
+                <div class="post-meta">
+                    <span><i class="fas fa-user"></i> {{ post.author }}</span>
+                    <span><i class="fas fa-calendar"></i> {{ post.created_at.strftime('%B %d, %Y') }}</span>
+                    <span><i class="fas fa-eye"></i> {{ post.views }} views</span>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    {% if post.image_url %}
+    <div class="post-featured-image fade-in">
+        <img src="{{ post.image_url }}" alt="{{ post.title }}">
+    </div>
+    {% endif %}
+    
+    <div class="container">
+        <div class="post-content-wrapper">
+            <div class="post-main-content">
+                <div class="post-body fade-in-up">
+                    {{ post.content_html|safe }}
+                </div>
+                
+                <div class="post-share">
+                    <h4>Share this article</h4>
+                    <div class="share-buttons">
+                        <a href="#" class="share-btn" aria-label="Share on Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="share-btn" aria-label="Share on Facebook">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="#" class="share-btn" aria-label="Share on LinkedIn">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="#" class="share-btn" aria-label="Copy link">
+                            <i class="fas fa-link"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            {% if recent_posts %}
+            <aside class="post-sidebar">
+                <div class="sidebar-widget">
+                    <h3>Recent Posts</h3>
+                    <div class="recent-posts-list">
+                        {% for recent in recent_posts %}
+                        <a href="{{ url_for('post', slug=recent.slug) }}" class="recent-post-item">
+                            {% if recent.image_url %}
+                            <img src="{{ recent.image_url }}" alt="{{ recent.title }}">
+                            {% else %}
+                            <div class="recent-post-placeholder">
+                                <i class="fas fa-newspaper"></i>
+                            </div>
+                            {% endif %}
+                            <div class="recent-post-info">
+                                <h4>{{ recent.title }}</h4>
+                                <span>{{ recent.created_at.strftime('%b %d, %Y') }}</span>
+                            </div>
+                        </a>
+                        {% endfor %}
+                    </div>
+                </div>
+            </aside>
+            {% endif %}
+        </div>
+    </div>
+</article>
+
+<section class="related-posts">
+    <div class="container">
+        <h2 class="section-title">Continue Reading</h2>
+        <div class="text-center" style="margin-top: 2rem;">
+            <a href="{{ url_for('blog') }}" class="btn btn-primary">
+                View All Posts <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

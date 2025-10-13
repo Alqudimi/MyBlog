@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}{% if post %}Edit Post{% else %}New Post{% endif %} - Alqudimi Technology{% endblock %}
+
+{% block content %}
+<section class="admin-section">
+    <div class="container">
+        <div class="admin-header">
+            <h1>{% if post %}Edit Post{% else %}Create New Post{% endif %}</h1>
+            <a href="{{ url_for('admin_posts') }}" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Back to Posts
+            </a>
+        </div>
+        
+        <div class="admin-card">
+            <form method="POST" class="post-form">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="title">Title *</label>
+                        <input type="text" id="title" name="title" value="{{ post.title if post else '' }}" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group" style="flex: 2;">
+                        <label for="category">Category</label>
+                        <input type="text" id="category" name="category" value="{{ post.category if post else '' }}" 
+                               placeholder="e.g., Technology, Development, AI">
+                    </div>
+                    
+                    <div class="form-group" style="flex: 1;">
+                        <label for="published">
+                            <input type="checkbox" id="published" name="published" 
+                                   {% if not post or post.published %}checked{% endif %}>
+                            Published
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="image_url">Featured Image URL</label>
+                    <input type="url" id="image_url" name="image_url" value="{{ post.image_url if post else '' }}" 
+                           placeholder="https://example.com/image.jpg">
+                </div>
+                
+                <div class="form-group">
+                    <label for="excerpt">Excerpt (Short Description)</label>
+                    <textarea id="excerpt" name="excerpt" rows="3" 
+                              placeholder="A brief description of your post...">{{ post.excerpt if post else '' }}</textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="content">Content * (Markdown supported)</label>
+                    <textarea id="content" name="content" rows="20" required 
+                              placeholder="Write your post content here... Markdown is supported!">{{ post.content if post else '' }}</textarea>
+                    <small class="form-help">
+                        <i class="fas fa-info-circle"></i> 
+                        You can use Markdown formatting: **bold**, *italic*, # Headings, - Lists, [links](url), etc.
+                    </small>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> {% if post %}Update Post{% else %}Create Post{% endif %}
+                    </button>
+                    <a href="{{ url_for('admin_posts') }}" class="btn btn-secondary">
+                        <i class="fas fa-times"></i> Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

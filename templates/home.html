@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Alqudimi Technology{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-background">
+        <div class="animated-gradient"></div>
+    </div>
+    <div class="container">
+        <div class="hero-content fade-in">
+            <h1 class="hero-title">Welcome to <span class="gradient-text">Alqudimi Technology</span></h1>
+            <p class="hero-subtitle">Exploring the Future of Technology Through Innovation and Insight</p>
+            <div class="hero-buttons">
+                <a href="{{ url_for('blog') }}" class="btn btn-primary">
+                    Explore Blog <i class="fas fa-arrow-right"></i>
+                </a>
+                <a href="{{ url_for('about') }}" class="btn btn-secondary">
+                    Learn More <i class="fas fa-info-circle"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="hero-scroll">
+        <i class="fas fa-chevron-down"></i>
+    </div>
+</section>
+
+<section class="features-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">What We Offer</h2>
+            <p class="section-subtitle">Cutting-edge insights and expert analysis in the tech world</p>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-card fade-in-up">
+                <div class="feature-icon">
+                    <i class="fas fa-code"></i>
+                </div>
+                <h3>Development Insights</h3>
+                <p>Deep dives into modern development practices, frameworks, and tools that shape the future.</p>
+            </div>
+            
+            <div class="feature-card fade-in-up">
+                <div class="feature-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h3>AI & Innovation</h3>
+                <p>Explore the latest in artificial intelligence, machine learning, and technological innovation.</p>
+            </div>
+            
+            <div class="feature-card fade-in-up">
+                <div class="feature-icon">
+                    <i class="fas fa-rocket"></i>
+                </div>
+                <h3>Industry Trends</h3>
+                <p>Stay ahead with analysis of emerging technologies and industry transformation.</p>
+            </div>
+            
+            <div class="feature-card fade-in-up">
+                <div class="feature-icon">
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+                <h3>Best Practices</h3>
+                <p>Learn proven methodologies and strategies from industry experts and thought leaders.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% if recent_posts %}
+<section class="recent-posts-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Latest Articles</h2>
+            <p class="section-subtitle">Our most recent insights and discoveries</p>
+        </div>
+        
+        <div class="posts-grid">
+            {% for post in recent_posts %}
+            <article class="post-card fade-in-up">
+                <a href="{{ url_for('post', slug=post.slug) }}" class="post-image">
+                    {% if post.image_url %}
+                    <img src="{{ post.image_url }}" alt="{{ post.title }}">
+                    {% else %}
+                    <div class="post-image-placeholder">
+                        <i class="fas fa-newspaper"></i>
+                    </div>
+                    {% endif %}
+                    <div class="post-overlay">
+                        <span class="read-more">Read Article <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </a>
+                
+                <div class="post-content">
+                    {% if post.category %}
+                    <span class="post-category">{{ post.category }}</span>
+                    {% endif %}
+                    <h3 class="post-title">
+                        <a href="{{ url_for('post', slug=post.slug) }}">{{ post.title }}</a>
+                    </h3>
+                    {% if post.excerpt %}
+                    <p class="post-excerpt">{{ post.excerpt }}</p>
+                    {% endif %}
+                    <div class="post-meta">
+                        <span><i class="fas fa-user"></i> {{ post.author }}</span>
+                        <span><i class="fas fa-calendar"></i> {{ post.created_at.strftime('%B %d, %Y') }}</span>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        
+        <div class="text-center" style="margin-top: 3rem;">
+            <a href="{{ url_for('blog') }}" class="btn btn-primary">
+                View All Posts <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-content">
+            <h2>Ready to Stay Updated?</h2>
+            <p>Join our community and never miss an update on the latest tech trends and insights.</p>
+            <a href="{{ url_for('contact') }}" class="btn btn-light">
+                Get In Touch <i class="fas fa-envelope"></i>
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block title %}About Us - Alqudimi Technology{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1 class="page-title fade-in">About <span class="gradient-text">Alqudimi Technology</span></h1>
+        <p class="page-subtitle fade-in">Innovation driven by passion and expertise</p>
+    </div>
+</section>
+
+<section class="about-content">
+    <div class="container">
+        <div class="about-grid">
+            <div class="about-text fade-in-up">
+                <h2>Our Story</h2>
+                <p>Alqudimi Technology was founded with a vision to bridge the gap between cutting-edge technology and practical implementation. We believe in the power of knowledge sharing and community building.</p>
+                <p>Our blog serves as a platform where technology enthusiasts, developers, and innovators can discover insights, learn new skills, and stay updated with the rapidly evolving tech landscape.</p>
+                <p>We're committed to delivering high-quality content that not only informs but also inspires our readers to push the boundaries of what's possible with technology.</p>
+            </div>
+            
+            <div class="about-image fade-in-up">
+                <div class="about-image-placeholder">
+                    <i class="fas fa-laptop-code"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="mission-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Our Mission & Values</h2>
+            <p class="section-subtitle">What drives us forward every day</p>
+        </div>
+        
+        <div class="values-grid">
+            <div class="value-card fade-in-up">
+                <div class="value-icon">
+                    <i class="fas fa-bullseye"></i>
+                </div>
+                <h3>Innovation First</h3>
+                <p>We constantly explore new technologies and methodologies to bring fresh perspectives to our audience.</p>
+            </div>
+            
+            <div class="value-card fade-in-up">
+                <div class="value-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3>Community Driven</h3>
+                <p>Building a strong community of tech enthusiasts who learn and grow together.</p>
+            </div>
+            
+            <div class="value-card fade-in-up">
+                <div class="value-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <h3>Quality Content</h3>
+                <p>Every piece of content is thoroughly researched and crafted to deliver maximum value.</p>
+            </div>
+            
+            <div class="value-card fade-in-up">
+                <div class="value-icon">
+                    <i class="fas fa-globe"></i>
+                </div>
+                <h3>Global Reach</h3>
+                <p>Making technology knowledge accessible to everyone, everywhere, at any time.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="team-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Our Expertise</h2>
+            <p class="section-subtitle">Areas where we excel and deliver insights</p>
+        </div>
+        
+        <div class="expertise-grid">
+            <div class="expertise-item fade-in-up">
+                <i class="fas fa-code"></i>
+                <h4>Web Development</h4>
+            </div>
+            <div class="expertise-item fade-in-up">
+                <i class="fas fa-mobile-alt"></i>
+                <h4>Mobile Apps</h4>
+            </div>
+            <div class="expertise-item fade-in-up">
+                <i class="fas fa-brain"></i>
+                <h4>AI & ML</h4>
+            </div>
+            <div class="expertise-item fade-in-up">
+                <i class="fas fa-cloud"></i>
+                <h4>Cloud Computing</h4>
+            </div>
+            <div class="expertise-item fade-in-up">
+                <i class="fas fa-shield-alt"></i>
+                <h4>Cybersecurity</h4>
+            </div>
+            <div class="expertise-item fade-in-up">
+                <i class="fas fa-database"></i>
+                <h4>Data Science</h4>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-content">
+            <h2>Join Our Journey</h2>
+            <p>Be part of our growing community of tech enthusiasts and innovators.</p>
+            <a href="{{ url_for('contact') }}" class="btn btn-light">
+                Connect With Us <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

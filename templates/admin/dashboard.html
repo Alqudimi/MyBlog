@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - Alqudimi Technology{% endblock %}
+
+{% block content %}
+<section class="admin-section">
+    <div class="container">
+        <div class="admin-header">
+            <h1>Dashboard</h1>
+            <a href="{{ url_for('admin_new_post') }}" class="btn btn-primary">
+                <i class="fas fa-plus"></i> New Post
+            </a>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-card fade-in-up">
+                <div class="stat-icon">
+                    <i class="fas fa-newspaper"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>{{ total_posts }}</h3>
+                    <p>Total Posts</p>
+                </div>
+            </div>
+            
+            <div class="stat-card fade-in-up">
+                <div class="stat-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>{{ published_posts }}</h3>
+                    <p>Published</p>
+                </div>
+            </div>
+            
+            <div class="stat-card fade-in-up">
+                <div class="stat-icon">
+                    <i class="fas fa-eye"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>{{ total_views }}</h3>
+                    <p>Total Views</p>
+                </div>
+            </div>
+            
+            <div class="stat-card fade-in-up">
+                <div class="stat-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>{{ total_posts - published_posts }}</h3>
+                    <p>Drafts</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="admin-content">
+            <div class="admin-card">
+                <h2>Recent Posts</h2>
+                <div class="admin-table-wrapper">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Category</th>
+                                <th>Views</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for post in recent_posts %}
+                            <tr>
+                                <td>
+                                    <a href="{{ url_for('post', slug=post.slug) }}" class="post-link" target="_blank">
+                                        {{ post.title }}
+                                    </a>
+                                </td>
+                                <td>
+                                    {% if post.category %}
+                                    <span class="badge">{{ post.category }}</span>
+                                    {% else %}
+                                    <span class="badge badge-secondary">Uncategorized</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ post.views }}</td>
+                                <td>
+                                    {% if post.published %}
+                                    <span class="status-badge status-published">Published</span>
+                                    {% else %}
+                                    <span class="status-badge status-draft">Draft</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ post.created_at.strftime('%b %d, %Y') }}</td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <a href="{{ url_for('admin_edit_post', id=post.id) }}" class="btn-icon" title="Edit">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="text-center" style="margin-top: 2rem;">
+                    <a href="{{ url_for('admin_posts') }}" class="btn btn-secondary">
+                        View All Posts <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

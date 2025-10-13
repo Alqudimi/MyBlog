@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Posts - Alqudimi Technology{% endblock %}
+
+{% block content %}
+<section class="admin-section">
+    <div class="container">
+        <div class="admin-header">
+            <h1>All Posts</h1>
+            <a href="{{ url_for('admin_new_post') }}" class="btn btn-primary">
+                <i class="fas fa-plus"></i> New Post
+            </a>
+        </div>
+        
+        <div class="admin-card">
+            <div class="admin-table-wrapper">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Category</th>
+                            <th>Author</th>
+                            <th>Views</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for post in posts %}
+                        <tr>
+                            <td>
+                                <a href="{{ url_for('post', slug=post.slug) }}" class="post-link" target="_blank">
+                                    {{ post.title }}
+                                </a>
+                            </td>
+                            <td>
+                                {% if post.category %}
+                                <span class="badge">{{ post.category }}</span>
+                                {% else %}
+                                <span class="badge badge-secondary">Uncategorized</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ post.author }}</td>
+                            <td>{{ post.views }}</td>
+                            <td>
+                                {% if post.published %}
+                                <span class="status-badge status-published">Published</span>
+                                {% else %}
+                                <span class="status-badge status-draft">Draft</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ post.created_at.strftime('%b %d, %Y') }}</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <a href="{{ url_for('admin_edit_post', id=post.id) }}" class="btn-icon" title="Edit">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <form method="POST" action="{{ url_for('admin_delete_post', id=post.id) }}" 
+                                          style="display: inline;" 
+                                          onsubmit="return confirm('Are you sure you want to delete this post?');">
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                        <button type="submit" class="btn-icon btn-danger" title="Delete">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

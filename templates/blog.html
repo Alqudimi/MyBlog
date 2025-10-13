@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}Blog - Alqudimi Technology{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1 class="page-title fade-in">Our <span class="gradient-text">Blog</span></h1>
+        <p class="page-subtitle fade-in">Insights, tutorials, and news from the tech world</p>
+    </div>
+</section>
+
+<section class="blog-section">
+    <div class="container">
+        <div class="blog-filters">
+            <a href="{{ url_for('blog') }}" class="filter-btn {% if not current_category %}active{% endif %}">All Posts</a>
+            {% for category in categories %}
+            <a href="{{ url_for('blog', category=category) }}" class="filter-btn {% if current_category == category %}active{% endif %}">{{ category }}</a>
+            {% endfor %}
+        </div>
+        
+        {% if posts.items %}
+        <div class="posts-grid">
+            {% for post in posts.items %}
+            <article class="post-card fade-in-up">
+                <a href="{{ url_for('post', slug=post.slug) }}" class="post-image">
+                    {% if post.image_url %}
+                    <img src="{{ post.image_url }}" alt="{{ post.title }}">
+                    {% else %}
+                    <div class="post-image-placeholder">
+                        <i class="fas fa-newspaper"></i>
+                    </div>
+                    {% endif %}
+                    <div class="post-overlay">
+                        <span class="read-more">Read Article <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </a>
+                
+                <div class="post-content">
+                    {% if post.category %}
+                    <span class="post-category">{{ post.category }}</span>
+                    {% endif %}
+                    <h3 class="post-title">
+                        <a href="{{ url_for('post', slug=post.slug) }}">{{ post.title }}</a>
+                    </h3>
+                    {% if post.excerpt %}
+                    <p class="post-excerpt">{{ post.excerpt }}</p>
+                    {% endif %}
+                    <div class="post-meta">
+                        <span><i class="fas fa-user"></i> {{ post.author }}</span>
+                        <span><i class="fas fa-calendar"></i> {{ post.created_at.strftime('%B %d, %Y') }}</span>
+                        <span><i class="fas fa-eye"></i> {{ post.views }} views</span>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        
+        {% if posts.pages > 1 %}
+        <div class="pagination">
+            {% if posts.has_prev %}
+            <a href="{{ url_for('blog', page=posts.prev_num, category=current_category) }}" class="pagination-btn">
+                <i class="fas fa-chevron-left"></i> Previous
+            </a>
+            {% endif %}
+            
+            <div class="pagination-numbers">
+                {% for page_num in posts.iter_pages(left_edge=1, right_edge=1, left_current=1, right_current=2) %}
+                    {% if page_num %}
+                        <a href="{{ url_for('blog', page=page_num, category=current_category) }}" 
+                           class="pagination-number {% if page_num == posts.page %}active{% endif %}">
+                            {{ page_num }}
+                        </a>
+                    {% else %}
+                        <span class="pagination-ellipsis">...</span>
+                    {% endif %}
+                {% endfor %}
+            </div>
+            
+            {% if posts.has_next %}
+            <a href="{{ url_for('blog', page=posts.next_num, category=current_category) }}" class="pagination-btn">
+                Next <i class="fas fa-chevron-right"></i>
+            </a>
+            {% endif %}
+        </div>
+        {% endif %}
+        
+        {% else %}
+        <div class="no-posts">
+            <i class="fas fa-inbox"></i>
+            <h3>No posts found</h3>
+            <p>{% if current_category %}No posts in this category yet.{% else %}Check back soon for new content!{% endif %}</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
